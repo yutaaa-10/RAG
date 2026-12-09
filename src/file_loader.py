@@ -4,6 +4,8 @@ from models import Document
 SUPPORTED_EXTENSIONS = {".py", ".md", ".txt"}
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
+# PATHが存在するか、ディレクトリがあるか
+
 
 def validate_directory(path: Path) -> None:
     if not path.exists():
@@ -11,12 +13,19 @@ def validate_directory(path: Path) -> None:
     if not path.is_dir():
         raise NotADirectoryError(f"Path is not directory: {path}")
 
+# PATHの下のディレクトリやファイルを読み込む
+
+
 def discover_files(path: Path) -> list[Path]:
-    files: list[Path]= []
+    files: list[Path] = []
     for file_path in path.rglob("*"):
         if file_path.is_file() and file_path.suffix in SUPPORTED_EXTENSIONS:
             files.append(file_path)
+        # else:
+        #     print("other than that")
     return files
+
+# 各ファイルの内容を読み込みDocumentクラスへ
 
 
 def read_document(file_path: Path) -> Document:
@@ -32,6 +41,7 @@ def read_document(file_path: Path) -> Document:
         content=content,
     )
 
+
 def load_documents(path: Path) -> list[Document]:
     validate_directory(path)
     files = discover_files(path)
@@ -41,5 +51,3 @@ def load_documents(path: Path) -> list[Document]:
         document = read_document(file_path)
         documents.append(document)
     return documents
-
-
