@@ -21,6 +21,7 @@ def tokenize(text: str) -> list[str]:
 
 def build_index(chunks: list[Chunk]) -> IndexData:
     """Build the search index and record each chunk's source."""
+    #単語ごとに「どのチャンクに何回出たか」を記録
     postings: dict[str, dict[int, int]] = {}
     chunk_lengths: list[int] = []
     sources: list[dict[str, str | int]] = []

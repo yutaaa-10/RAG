@@ -1,5 +1,5 @@
 from pathlib import Path
-
+import sys
 from chunker import chunking
 from file_loader import load_documents
 from indexer import build_index, save_index
@@ -27,4 +27,8 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except KeyboardInterrupt:
+        print("\nInterrupted.", file=sys.stderr)
+        raise SystemExit(130)
