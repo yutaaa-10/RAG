@@ -1,4 +1,4 @@
-from models import Document, Chunk
+from .models import Document, Chunk
 import re
 from bisect import bisect_left
 import ast
@@ -179,19 +179,21 @@ def txt_chunking(document: Document, max_chars: int = 2000) -> list[Chunk]:
     return chunks
 
 
-def chunking(documents: list[Document]) -> list[Chunk]:
+def chunking(documents: list[Document], max_chars: int = 2000) -> list[Chunk]:
+    """Split supported documents into chunks of at most max_chars characters."""
     chunks: list[Chunk] = []
+
     for document in documents:
         if document.file_type == ".py":
-            file_chunks = py_chunking(document)
-            for chunk in file_chunks:
-                chunks.append(chunk)
+            file_chunks = py_chunking(document, max_chars=max_chars)
         elif document.file_type == ".md":
-            file_chunks = md_chunking(document)
-            for chunk in file_chunks:
-                chunks.append(chunk)
+            file_chunks = md_chunking(document, max_chars=max_chars)
         elif document.file_type == ".txt":
-            file_chunks = txt_chunking(document)
-            for chunk in file_chunks:
-                chunks.append(chunk)
+            file_chunks = txt_chunking(document, max_chars=max_chars)
+        else:
+            continue
+
+        for chunk in file_chunks:
+            chunks.append(chunk)
+
     return chunks

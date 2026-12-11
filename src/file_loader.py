@@ -1,5 +1,5 @@
 from pathlib import Path
-from models import Document
+from .models import Document
 
 SUPPORTED_EXTENSIONS = {".py", ".md", ".txt"}
 PROJECT_ROOT = Path(__file__).resolve().parent.parent

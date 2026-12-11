@@ -4,7 +4,7 @@ from collections import Counter
 from pathlib import Path
 from typing import TypedDict
 
-from models import Chunk
+from .models import Chunk
 
 
 
