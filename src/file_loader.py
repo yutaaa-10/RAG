@@ -1,5 +1,7 @@
 from pathlib import Path
-from .models import Document
+from .models import Document, Chunk
+import json
+from typing import Any
 
 SUPPORTED_EXTENSIONS = {".py", ".md", ".txt"}
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
@@ -51,3 +53,15 @@ def load_documents(path: Path) -> list[Document]:
         document = read_document(file_path)
         documents.append(document)
     return documents
+
+
+def load_index(index_path: Path) -> dict[str, Any]:
+    try:
+        with index_path.open("r", encoding="utf-8") as file:
+            index_data: dict[str, Any] = json.load(file)
+    except FileNotFoundError as error:
+        raise SystemExit("Index not found. Run the index command first.") from error
+    except json.JSONDecodeError as error:
+        raise SystemExit("The index file contains invalid JSON.") from error
+
+    return index_data

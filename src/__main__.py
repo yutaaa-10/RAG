@@ -1,9 +1,10 @@
 from pathlib import Path
 import sys
 from .chunker import chunking
-from .file_loader import load_documents
-from .indexer import build_index, save_index
+from .file_loader import load_documents, load_index
+from .indexer import build_index, save_index, tokenize
 from fire import  Fire
+
 
 def index(max_chunk_size: int = 2000) -> None:
     """Build and save the search index."""
@@ -27,8 +28,22 @@ def index(max_chunk_size: int = 2000) -> None:
     print("complete after index")
 
 
-def search(query: str, k: int = 5) -> None:
-    print(f"query={query}, k={k}")
+def search(query: str = "", k: int = 5) -> None:
+    if not query.strip():
+        raise SystemExit("Query must not be empty.")
+    if type(k) is not int or k <= 0:
+        raise SystemExit("--k must be a positive integer.")
+
+    query_tokens = tokenize(query)
+    if not query_tokens:
+        raise SystemExit("Query contains no searchable tokens.")
+
+    index_path = Path("data/processed/index.json")
+    index_data = load_index(index_path)
+
+
+
+
 
 if __name__ == "__main__":
     try:
