@@ -4,6 +4,7 @@ from .chunker import chunking
 from .file_loader import load_documents, load_index
 from .indexer import build_index, save_index, tokenize
 from fire import  Fire
+from math import log1p
 
 
 def index(max_chunk_size: int = 2000) -> None:
@@ -41,6 +42,51 @@ def search(query: str = "", k: int = 5) -> None:
     index_path = Path("data/processed/index.json")
     index_data = load_index(index_path)
 
+    chunk_lengths = index_data["chunk_lengths"]
+    total_chunks = len(chunk_lengths)
+    if total_chunks == 0:
+        raise SystemExit("The index contains no chunks.")
+
+    average_chunk_length = sum(chunk_lengths) / total_chunks
+
+    postings = index_data["postings"]
+    sources = index_data["sources"]
+    scores: dict[int, float] = {}
+    k1 = 1.2
+    b = 0.75
+
+    for token in dict.fromkeys(query_tokens):
+        token_postings = postings.get(token, {})
+        document_frequency = len(token_postings)
+        if document_frequency == 0:
+            continue
+
+        idf = log1p(
+            (total_chunks - document_frequency + 0.5)
+            / (document_frequency + 0.5)
+        )
+
+        for chunk_id, term_frequency in token_postings.items():
+            index_id = int(chunk_id)
+            chunk_length = chunk_lengths[index_id]
+            length_factor = 1 - b + b * chunk_length / average_chunk_length
+
+            term_score = idf * (
+                term_frequency * (k1 + 1)
+                / (term_frequency + k1 * length_factor)
+            )
+            scores[index_id] = scores.get(index_id, 0.0) + term_score
+
+    top_ids = sorted(
+        scores,
+        key=lambda index_id: (-scores[index_id], index_id),
+    )[:k]
+
+    for index_id in top_ids:
+        source = sources[index_id]
+        start = source["first_character_index"]
+        end = source["last_character_index"]
+        print(f"{scores[index_id]:.3f}  {source['file_path']} [{start}, {end}]")
 
 
 
