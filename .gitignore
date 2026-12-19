@@ -1,3 +1,4 @@
+# Datasets / external tools
 /datasets_public/
 /moulinette-fedora
 /moulinette-ubuntu
@@ -6,4 +7,12 @@
 /moulinette.zip
 /vllm-0.10.1.zip
 /data/raw
+
+# Python
 /.venv
+__pycache__/
+*.py[cod]
+
+# OS / editor
+.DS_Store
+.vscode/
