@@ -1,0 +1,36 @@
+{
+    "search_results": [
+        {
+            "question_id": "q1",
+            "question": "What is LLM",
+            "retrieved_sources": [
+                {
+                    "file_path": "data/raw/vllm-0.10.1/tests/v1/kv_connector/unit/test_nixl_connector.py",
+                    "first_character_index": 20415,
+                    "last_character_index": 22130
+                },
+                {
+                    "file_path": "data/raw/vllm-0.10.1/tests/v1/entrypoints/openai/test_multi_api_servers.py",
+                    "first_character_index": 3175,
+                    "last_character_index": 3481
+                },
+                {
+                    "file_path": "data/raw/vllm-0.10.1/tests/v1/test_internal_lb_dp.py",
+                    "first_character_index": 15459,
+                    "last_character_index": 15942
+                },
+                {
+                    "file_path": "data/raw/vllm-0.10.1/tests/v1/test_external_lb_dp.py",
+                    "first_character_index": 7855,
+                    "last_character_index": 8186
+                },
+                {
+                    "file_path": "data/raw/vllm-0.10.1/tests/v1/test_hybrid_lb_dp.py",
+                    "first_character_index": 9385,
+                    "last_character_index": 9712
+                }
+            ]
+        }
+    ],
+    "k": 5
+}
