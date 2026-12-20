@@ -6,13 +6,14 @@ from .models import Chunk, IndexData
 from .chunker import chunking
 from .file_loader import load_documents
 
+
 def tokenize(text: str) -> list[str]:
     return re.findall(r"[a-z0-9]+", text.lower())
 
 
 def build_index(chunks: list[Chunk]) -> IndexData:
     """Build the search index and record each chunk's source."""
-    #単語ごとに「どのチャンクに何回出たか」を記録
+    # 単語ごとに「どのチャンクに何回出たか」を記録
     postings: dict[str, dict[int, int]] = {}
     chunk_lengths: list[int] = []
     sources: list[dict[str, str | int]] = []
@@ -56,5 +57,3 @@ def index_corpus(max_chunk_size: int) -> None:
         raise SystemExit(f"Error: {error}") from error
 
     print("complete after index")
-
-

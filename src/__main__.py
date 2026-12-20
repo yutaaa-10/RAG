@@ -1,7 +1,8 @@
 import sys
 from .indexer import index_corpus
-from fire import  Fire
+from fire import Fire
 from .searcher import search_index
+
 
 def index(max_chunk_size: int = 2000) -> None:
     """Build and save the search index."""
@@ -14,10 +15,10 @@ def index(max_chunk_size: int = 2000) -> None:
 
 
 def search(
-        query: str = "",
-        k: int = 5,
-        save_path: str = "data/output/search_results/single_query.json"
-    ) -> None:
+    query: str = "",
+    k: int = 5,
+    save_path: str = "data/output/search_results/single_query.json"
+) -> None:
     if not isinstance(query, str):
         raise SystemExit("Query must be a string.")
     if not query.strip():
@@ -29,7 +30,7 @@ def search(
 
 if __name__ == "__main__":
     try:
-        Fire({"index":index, "search": search})
+        Fire({"index": index, "search": search})
     except KeyboardInterrupt:
         print("\nInterrupted.", file=sys.stderr)
         raise SystemExit(130)

@@ -19,13 +19,15 @@ def py_chunking(document: Document, max_chars: int = 2000) -> list[Chunk]:
     except SyntaxError:
         pass
     else:
-        #ファイル内のコードを意味のアル分のまとまりにして,statement_rangesに入れる
+        # ファイル内のコードを意味のアル分のまとまりにして,statement_rangesに入れる
         for node in ast.walk(tree):
             if not isinstance(node, ast.stmt) or node.end_lineno is None:
                 continue
 
             first_line = node.lineno
-            if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+            if isinstance(
+                node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)
+            ):
                 if node.decorator_list:
                     first_line = node.decorator_list[0].lineno
 
@@ -40,19 +42,19 @@ def py_chunking(document: Document, max_chars: int = 2000) -> list[Chunk]:
     start = 0
 
     while start < len(content):
-        #上限位置を決める
+        # 上限位置を決める
         end = min(start + max_chars, len(content))
-        #まだ文章が残っているなら
+        # まだ文章が残っているなら
         if end < len(content):
             newline = content.rfind("\n", start, end)
             if newline != -1:
                 cut = newline + 1
             else:
                 cut = end
-            #この時点でcutは改行がある場合は最後の改行、なければ、その上限の文字つまりend
+            # この時点でcutは改行がある場合は最後の改行、なければ、その上限の文字つまりend
 
-            #statement_rangesに入っている切れ目のどこかを調べてる
-            #どちらの if にも入らないときは,「今見ている文では cut を変えず、次の文を調べる」
+            # statement_rangesに入っている切れ目のどこかを調べてる
+            # どちらの if にも入らないときは,「今見ている文では cut を変えず、次の文を調べる」
             for stmt_start, stmt_end in statement_ranges:
                 if stmt_start >= end:
                     break
@@ -114,8 +116,12 @@ def md_chunking(document: Document, max_chars: int = 2000) -> list[Chunk]:
                 search_start = start
                 if index >= 0 and heading_positions[index] == start:
                     heading_end = content.find("\n", start, end)
-                    search_start = heading_end + 1 if heading_end != -1 else end
-                    while search_start < end and content[search_start].isspace():
+                    search_start = (
+                        heading_end + 1 if heading_end != -1 else end
+                    )
+                    while (
+                        search_start < end and content[search_start].isspace()
+                    ):
                         search_start += 1
 
                 paragraph = content.rfind("\n\n", search_start, end)
@@ -180,7 +186,7 @@ def txt_chunking(document: Document, max_chars: int = 2000) -> list[Chunk]:
 
 
 def chunking(documents: list[Document], max_chars: int = 2000) -> list[Chunk]:
-    """Split supported documents into chunks of at most max_chars characters."""
+    """Split documents into chunks of at most max_chars characters."""
     chunks: list[Chunk] = []
 
     for document in documents:
